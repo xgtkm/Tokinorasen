@@ -5,6 +5,18 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>時の螺旋 | MDX88888</title>
 
+  <!-- 🔐 セキュリティヘッダー（CSP） -->
+  <meta http-equiv="Content-Security-Policy" content="
+    default-src 'self';
+    img-src 'self' data:;
+    style-src 'self' 'unsafe-inline';
+    script-src 'self';
+    base-uri 'self';
+    form-action 'self';
+    frame-ancestors 'none';
+    upgrade-insecure-requests;
+  ">
+
   <style>
     :root{
       --bg:#05070c;
@@ -14,11 +26,12 @@
       --max:1100px;
     }
     *{box-sizing:border-box}
+    html,body{height:100%}
     body{
       margin:0;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans JP", sans-serif;
       background: var(--bg);
-      color:var(--fg);
+      color: var(--fg);
     }
 
     /* ===== HEADER ===== */
@@ -43,10 +56,14 @@
     .brand-sub{margin-top:3px; font-size:11px; letter-spacing:.12em; color:rgba(233,238,247,0.65);}
 
     nav a{
-      color:var(--fg); text-decoration:none;
-      margin:0 10px; font-size:14px; opacity:.9;
+      color:var(--fg);
+      text-decoration:none;
+      margin:0 10px;
+      font-size:14px;
+      opacity:.9;
     }
     nav a:hover{opacity:1}
+
     .right-links a{
       margin-left:12px;
       color:var(--fg);
@@ -70,8 +87,6 @@
       position:relative;
       overflow:hidden;
     }
-
-    /* 最初の設定：トップに画像を大きく表示 */
     .hero-bg{
       position:absolute; inset:0;
       background-image: url("top.png");
@@ -81,8 +96,6 @@
       transform: scale(1.02);
       z-index:1;
     }
-
-    /* 作品として見やすくする薄いベール（好みで調整） */
     .hero-vignette{
       position:absolute; inset:0;
       background:
@@ -91,7 +104,6 @@
       z-index:2;
     }
 
-    /* 時計オブジェ（今の設定：中央に“時計”） */
     .clock-stage{
       position:relative;
       width:min(78vmin, 720px);
@@ -101,7 +113,6 @@
       place-items:center;
     }
 
-    /* 中央は“見せる”ための円（背景はフルだけど、時計の核も作る） */
     .center-disc{
       position:absolute;
       width: 62%;
@@ -110,6 +121,7 @@
       overflow:hidden;
       box-shadow: 0 0 46px rgba(0,0,0,0.75);
       border: 1px solid rgba(255,215,0,0.18);
+      z-index:4; /* 中央画像を確実に前へ */
     }
     .center-disc img{
       width:100%; height:100%;
@@ -117,7 +129,6 @@
       display:block;
       transform: scale(1.02);
     }
-    /* 金の円環 */
     .center-disc::after{
       content:"";
       position:absolute;
@@ -130,13 +141,13 @@
       pointer-events:none;
     }
 
-    /* √レイヤー */
     #overlay{
       position:absolute;
       inset:0;
       width:100%;
       height:100%;
       pointer-events:none;
+      z-index:5;
     }
 
     .time-label{
@@ -153,14 +164,47 @@
       font-size:14px;
       text-shadow: 0 0 16px rgba(255,215,0,0.22);
       white-space:nowrap;
-      z-index:4;
+      z-index:6;
     }
 
-    /* ===== SECTIONS ===== */
-    main{max-width:900px; margin:0 auto; padding: 80px 20px 40px;}
+    /* ===== MAIN ===== */
+    main{
+      max-width:900px;
+      margin:0 auto;
+      padding: 80px 20px 40px;
+    }
     section{margin:80px 0;}
-    section h2{margin:0 0 10px; font-size:20px;}
-    section p{margin:0; color:var(--muted); line-height:1.7;}
+    section h2{
+      margin:0 0 10px;
+      font-size:20px;
+      letter-spacing:.02em;
+    }
+    section p{
+      margin:0;
+      color:var(--muted);
+      line-height:1.8;
+    }
+
+    .links{
+      margin-top:14px;
+      display:grid;
+      gap:10px;
+    }
+    .linkbtn{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding:12px 14px;
+      border-radius:14px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.10);
+      color: var(--fg);
+      text-decoration:none;
+    }
+    .linkbtn:hover{background: rgba(255,255,255,0.10)}
+    .linkbtn span{color:var(--muted); font-size:13px}
+
     footer{
       text-align:center;
       padding:40px 0 60px;
@@ -175,7 +219,7 @@
     <div class="nav">
       <div class="brand">
         <div class="brand-title">時の螺旋</div>
-        <div class="brand-sub">by MDX88888</div>
+        <div class="brand-sub">MDX88888 作</div>
       </div>
 
       <nav>
@@ -186,8 +230,8 @@
       </nav>
 
       <div class="right-links">
-        <a href="https://x.com/YOUR_X_ID" target="_blank" rel="noopener">X</a>
-        <a href="mailto:yourmail@example.com">Mail</a>
+        <a href="https://x.com/MDX88888" target="_blank" rel="noopener">X</a>
+        <a href="mailto:mizakid8888@gmail.com?subject=時の螺旋についてのお問い合わせ">Mail</a>
       </div>
     </div>
   </header>
@@ -212,22 +256,55 @@
   <main>
     <section id="works">
       <h2>作品</h2>
-      <p>第1巻〜第5巻のリンクや紹介をここに配置できます。</p>
+      <p>Amazon（時の螺旋 1〜5）</p>
+      <div class="links">
+        <a class="linkbtn" href="https://amzn.asia/d/07EiSKmS" target="_blank" rel="noopener">
+          <div>時の螺旋1</div><span>Amazonへ</span>
+        </a>
+        <a class="linkbtn" href="https://amzn.asia/d/0i9suwBI" target="_blank" rel="noopener">
+          <div>時の螺旋2</div><span>Amazonへ</span>
+        </a>
+        <a class="linkbtn" href="https://amzn.asia/d/01Tf2dCW" target="_blank" rel="noopener">
+          <div>時の螺旋3</div><span>Amazonへ</span>
+        </a>
+        <a class="linkbtn" href="https://amzn.asia/d/018dT626" target="_blank" rel="noopener">
+          <div>時の螺旋4</div><span>Amazonへ</span>
+        </a>
+        <a class="linkbtn" href="https://amzn.asia/d/04CYXWEF" target="_blank" rel="noopener">
+          <div>時の螺旋5</div><span>Amazonへ</span>
+        </a>
+      </div>
     </section>
 
     <section id="gallery">
       <h2>ギャラリー</h2>
-      <p>展示、画像一覧、世界観の部屋など。</p>
+      <p>展示、世界観、画像一覧などをここに追加できます。</p>
     </section>
 
     <section id="author">
       <h2>著者</h2>
-      <p>MDX88888 — 無限と構造を重ね、時の螺旋を設計する存在。</p>
+      <p>
+        MDX88888<br>
+        無限と構造を重ね、時の螺旋を設計する存在。
+      </p>
+      <div class="links" style="margin-top:14px;">
+        <a class="linkbtn" href="https://x.com/MDX88888" target="_blank" rel="noopener">
+          <div>X（@MDX88888）</div><span>開く</span>
+        </a>
+      </div>
     </section>
 
     <section id="contact">
       <h2>お問い合わせ</h2>
-      <p>右上のX・Mailからご連絡ください。</p>
+      <p>メール、またはXからご連絡ください。</p>
+      <div class="links" style="margin-top:14px;">
+        <a class="linkbtn" href="mailto:mizakid8888@gmail.com?subject=時の螺旋についてのお問い合わせ">
+          <div>メール</div><span>mizakid8888@gmail.com</span>
+        </a>
+        <a class="linkbtn" href="https://x.com/MDX88888" target="_blank" rel="noopener">
+          <div>X</div><span>@MDX88888</span>
+        </a>
+      </div>
     </section>
   </main>
 
@@ -251,12 +328,10 @@
     window.addEventListener("resize", resize);
     resize();
 
-    // 1つ目の設定の「ばらけた配置」用のノイズ
     function pseudoNoise(i){
       return (Math.sin(i * 999.1) + Math.sin(i * 37.77) + 2) / 4; // 0..1
     }
 
-    // 金色で光る√
     function drawGoldCheck(x, y, size, angle, glow){
       ctx.save();
       ctx.translate(x, y);
@@ -288,7 +363,7 @@
       ctx.restore();
     }
 
-    // 中央を“穴あけ”して、中央画像を絶対に邪魔しない
+    // 中央を“穴あけ”して、中央画像を邪魔しない
     function punchHole(cx, cy, r){
       ctx.save();
       ctx.globalCompositeOperation = "destination-out";
@@ -298,7 +373,7 @@
       ctx.restore();
     }
 
-    // 融合：ばらけた√配置（最初） + 時計同期回転（今）
+    // 最初の「ばらけた配置」＋今の「実時間同期回転」
     const rings = [
       { count: 18, rMin: 0.36, rMax: 0.46, size: 22, glow: 0.55, mode: "hours"   },
       { count: 26, rMin: 0.50, rMax: 0.63, size: 26, glow: 0.70, mode: "minutes" },
@@ -322,14 +397,13 @@
       const pad = (n) => String(n).padStart(2,"0");
       label.textContent = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
 
-      // 毎フレームクリア（背景画像を暗くしない）
       ctx.clearRect(0,0,w,h);
 
       const angS = (sec/60) * Math.PI * 2;
       const angM = (min/60) * Math.PI * 2;
       const angH = (hr /12) * Math.PI * 2;
 
-      // 中央円の“穴”半径（中央画像より少し大きく）
+      // 中央画像より少し大きく穴あけ
       const holeR = baseR * 0.33;
 
       for (let rIdx=0; rIdx<rings.length; rIdx++){
@@ -342,7 +416,6 @@
         for (let i=0; i<ring.count; i++){
           const t = i / ring.count;
 
-          // 最初の設定：微妙にばらけた角度＆半径
           const n = pseudoNoise(i + rIdx * 100);
           const jitter = (n - 0.5) * 0.22;
           const theta = (t * Math.PI * 2) + jitter + ringAngle;
@@ -352,27 +425,22 @@
           const x = cx + Math.cos(theta) * rr;
           const y = cy + Math.sin(theta) * rr;
 
-          // 外向きに少し傾ける
           const orient = theta + Math.PI / 2 + (pseudoNoise(i * 7.7) - 0.5) * 0.35;
-
-          // サイズゆらぎ
           const size = ring.size * (0.85 + pseudoNoise(i * 11.3) * 0.45);
 
           drawGoldCheck(x, y, size, orient, ring.glow);
         }
       }
 
-      // 最後に中央を穴あけ
       punchHole(cx, cy, holeR);
-
       requestAnimationFrame(animate);
     }
     animate();
 
-    // 画像が表示されない時の切り分け
+    // 画像読み込み確認（表示されない時の切り分け）
     const img = document.querySelector(".center-disc img");
     img.addEventListener("error", () => {
-      alert("画像が読み込めません。index.html と同じフォルダに top.png があるか、ファイル名が一致しているか確認してください。");
+      alert("画像が読み込めません。index.html と同じフォルダに top.png があるか、ファイル名（大文字小文字含む）が一致しているか確認してください。");
     });
   </script>
 </body>
